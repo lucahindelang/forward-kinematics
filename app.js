@@ -68,7 +68,7 @@ let joints = loadedState.joints;
 dhMode.value = loadedState.dhMode;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x000000);
+scene.background = new THREE.Color(0x0a0a0a);
 
 const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
 camera.position.set(4.6, 4.0, 3.2);
@@ -254,11 +254,12 @@ function renderSliders() {
   joints.forEach((joint, index) => {
     const unit = joint.type === "revolute" ? "deg" : "m";
     const step = joint.type === "revolute" ? "1" : "0.01";
+    const fill = joint.max > joint.min ? ((joint.value - joint.min) / (joint.max - joint.min)) * 100 : 0;
     const row = document.createElement("label");
     row.className = "slider-row";
     row.innerHTML = `
       <span>q${index + 1}</span>
-      <input data-slider="${index}" type="range" min="${joint.min}" max="${joint.max}" step="${step}" value="${joint.value}">
+      <input data-slider="${index}" type="range" min="${joint.min}" max="${joint.max}" step="${step}" value="${joint.value}" style="--fill: ${fill.toFixed(1)}%">
       <strong>${formatNumber(joint.value)} ${unit}</strong>
       <button class="zero-button secondary" data-zero="${index}" type="button" title="q${index + 1} auf 0 setzen">0</button>
     `;
